@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- The plugin's details now link to EarnOrg's troubleshooting page.
+- The README says what the plugin runs and sends, which changes happen without a quote, and how to update and remove it.
+- Says how to report a security problem.
+
 ## 0.1.0
 
 First version.
