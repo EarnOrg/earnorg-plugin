@@ -1,7 +1,7 @@
 {
   "name": "earnorg",
   "displayName": "EarnOrg",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Run your EarnOrg organization from your AI app: agents, Credits and templates, through the EarnOrg MCP. Deploying an agent or moving money shows you a quote first and waits for your OK.",
   "author": {
     "name": "EarnOrg",
@@ -24,6 +24,7 @@
   "mcpServers": "./agents/claude/.mcp.json",
   "icon": "./assets/icon.png",
   "documentationUrl": "https://docs.earnorg.com/documentation/earnorg-mcp/overview",
+  "supportUrl": "https://docs.earnorg.com/documentation/earnorg-mcp/troubleshooting",
   "privacyPolicyUrl": "https://docs.earnorg.com/documentation/legal/privacy",
   "termsOfServiceUrl": "https://docs.earnorg.com/documentation/legal/terms-and-conditions"
 }

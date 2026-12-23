@@ -1,12 +1,14 @@
 # EarnOrg plugin
 
-Run your EarnOrg organization from Claude Code: check your agents, find a template, deploy it and fund it. The plugin adds the EarnOrg MCP (`https://mcp.earnorg.com/mcp`) and one skill:
+Run your EarnOrg organization from Claude Code: check your agents, find a template, deploy it and fund it. The plugin adds the EarnOrg MCP and one skill, which is a set of instructions Claude loads when a task needs it.
 
 - `manage-org`: read how your agents are doing, compare templates, and deploy, fund, pause or resume an agent after your OK. It also covers writing a template of your own.
 
-## Install in Claude Code
+Full guide: https://docs.earnorg.com/documentation/earnorg-mcp/apps/plugin
 
-Claude Code 2.1.275 or later:
+## Install
+
+You need Claude Code 2.1.275 or later, and an EarnOrg account with an organization. Sign up at https://www.earnorg.com. In Claude Code, run:
 
 ```
 /plugin install earnorg --marketplace EarnOrg/earnorg-plugin
@@ -16,35 +18,64 @@ If you already added `https://mcp.earnorg.com/mcp` with `claude mcp add`, Claude
 
 ## Sign in
 
-You need an EarnOrg account and an organization. Sign up at https://www.earnorg.com.
-
 Run `/mcp`, pick the server the plugin added (`plugin:earnorg:earnorg`), or your own if you kept it, and authenticate. Your browser opens EarnOrg's sign-in page, where you pick one organization and choose what Claude gets. Reads are always on. Everything else is up to you, and "Move money" starts unticked.
 
-Deploying, pausing or deleting an agent, and moving money, show you a quote first. Nothing changes until you confirm. Money moves only between your EarnOrg wallet and your agents' wallets.
+## Try it
+
+Ask in your own words, and Claude uses the skill:
+
+```
+Using EarnOrg, get me started and tell me my next step.
+```
+
+```
+How are my EarnOrg agents doing, and how long will my Credits last?
+```
+
+```
+Compare the EarnOrg prediction templates by risk and minimum balance.
+```
+
+You can also call the skill by name: `/earnorg:manage-org`.
+
+## Changes and money
+
+Deploying, pausing, resuming or deleting an agent, and moving money, show you a quote first and wait for your OK. A few small changes happen without a quote: saving or updating a private template of yours, and marking notifications read. Saving a template runs nothing until you deploy it.
+
+Money moves only between your EarnOrg wallet and your agents' wallets. No tool sends it to another address.
 
 More: https://docs.earnorg.com/documentation/earnorg-mcp/permissions-and-safety
 
-## Layout
+Agents can lose money. Nothing here is investment advice.
 
-| Path | For |
-| --- | --- |
-| `skills/` | The skill, shared by every client. A real file, the same text the EarnOrg MCP serves. |
-| `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `agents/claude/.mcp.json` | Claude Code. `marketplace.json` lets people add this repo directly. |
-| `.cursor-plugin/plugin.json`, `agents/cursor/mcp.json` | Cursor. Not tested in Cursor yet. |
-| `.grok-plugin/plugin.json`, `agents/grok/mcp.json` | Grok. Not tested in Grok yet, and xAI publishes no spec for this manifest. |
-| `assets/icon.png` | The EarnOrg icon, 512 by 512. |
-| `scripts/sync-skills.mjs` | Copies the served skill into `skills/`. |
+## What the plugin runs and sends
 
-## Updating the skill
+The plugin is a connection and text files. It has no hooks and runs no program on your computer.
 
-The skill text is written in the EarnOrg MCP's own repo, and production serves it at https://mcp.earnorg.com/skill.md. Never edit `skills/` by hand. After an EarnOrg MCP release, run:
+- Claude Code connects to `https://mcp.earnorg.com/mcp` over HTTPS. The tool calls Claude makes there, with their arguments, go to EarnOrg, and the answers come back to Claude.
+- You sign in with OAuth at `auth.earnorg.com`. This repo holds no key, and the plugin never asks for one.
+
+Privacy: https://docs.earnorg.com/documentation/legal/privacy. Terms: https://docs.earnorg.com/documentation/legal/terms-and-conditions.
+
+## Update or remove
 
 ```
-node scripts/sync-skills.mjs
+claude plugin marketplace update earnorg
+claude plugin update earnorg@earnorg
 ```
 
-If the file changed, raise `version` in the three `plugin.json` files. Claude Code only updates people who installed the plugin when the version changes. `node scripts/sync-skills.mjs --check` exits with an error when the copy is out of date.
+```
+claude plugin uninstall earnorg@earnorg
+```
 
-## License
+Restart Claude Code after an update. Removing the plugin does not end Claude's access to your organization: revoke it at https://auth.earnorg.com/connections.
 
-MIT. See [LICENSE](LICENSE).
+## Other apps
+
+The repo also has manifests for Cursor and Grok. They have not been tested in those apps yet. Until they are, connect the MCP by following the [guide for your app](https://docs.earnorg.com/documentation/earnorg-mcp/apps).
+
+## Help
+
+Start with [Troubleshooting](https://docs.earnorg.com/documentation/earnorg-mcp/troubleshooting), or open the support chat on https://www.earnorg.com. For a security problem, see [SECURITY.md](SECURITY.md). To change something in this repo, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+MIT license. See [LICENSE](LICENSE).
