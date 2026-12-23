@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "earnorg": {
+      "type": "http",
+      "url": "https://mcp.earnorg.com/mcp"
+    }
+  }
+}

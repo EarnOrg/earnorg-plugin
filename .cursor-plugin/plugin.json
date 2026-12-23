@@ -1,0 +1,24 @@
+{
+  "name": "earnorg",
+  "version": "0.1.0",
+  "description": "Run your EarnOrg organization from your AI app: agents, Credits and templates, through the EarnOrg MCP. Deploying an agent or moving money shows you a quote first and waits for your OK.",
+  "author": {
+    "name": "EarnOrg"
+  },
+  "homepage": "https://www.earnorg.com/mcp",
+  "repository": "https://github.com/EarnOrg/earnorg-plugin",
+  "license": "MIT",
+  "keywords": [
+    "earnorg",
+    "finance",
+    "agents",
+    "templates",
+    "trading",
+    "yield",
+    "prediction-markets",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./agents/cursor/mcp.json",
+  "logo": "assets/icon.png"
+}
